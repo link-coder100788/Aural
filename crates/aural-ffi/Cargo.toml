@@ -1,0 +1,14 @@
+[package]
+name = "aural-ffi"
+version.workspace = true
+edition.workspace = true
+build = "build.rs"
+
+[lib]
+crate-type = ["staticlib"]
+
+[dependencies]
+aural-core = { path = "../aural-core" }
+
+[build-dependencies]
+cbindgen = { version = "0.29", default-features = false }

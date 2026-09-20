@@ -1,0 +1,9 @@
+[package]
+name = "aural-core"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+anyhow = "1.0.104"
+hound = "3.5.1"
+aural-dsp = { path = "../aural-dsp" }

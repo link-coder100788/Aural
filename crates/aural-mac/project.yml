@@ -1,0 +1,43 @@
+name: Aural
+options:
+  bundleIdPrefix: com.yourname
+  deploymentTarget:
+    macOS: "14.4"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Aural:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sources
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: Aural
+        LSApplicationCategoryType: public.app-category.music
+        ITSAppUsesNonExemptEncryption: false
+        NSAudioCaptureUsageDescription: "Aural listens to the audio your Mac is playing so it can apply your equalizer in real time. Audio is never recorded or sent anywhere."
+    entitlements:
+      path: Sources/Aural.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.device.audio-input: true
+        com.apple.security.files.user-selected.read-write: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.yourname.aural
+        DEVELOPMENT_TEAM: N4ZN7V3K86
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_HARDENED_RUNTIME: YES
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        SWIFT_INCLUDE_PATHS: "$(SRCROOT)/../aural-ffi/include"
+        LIBRARY_SEARCH_PATHS: "$(SRCROOT)/build"
+        OTHER_LDFLAGS: "-laural_ffi"
+    preBuildScripts:
+      - name: Build Rust core
+        basedOnDependencyAnalysis: false
+        script: '"$SRCROOT/build-rust.sh"'

@@ -1,0 +1,4 @@
+module CAural {
+    header "aural.h"
+    export *
+}

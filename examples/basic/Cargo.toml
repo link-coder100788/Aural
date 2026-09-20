@@ -1,0 +1,8 @@
+[package]
+name = "basic"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+hound = "3.5.1"
+aural-dsp = { path = "../../crates/aural-dsp" }

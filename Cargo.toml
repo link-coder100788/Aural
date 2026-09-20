@@ -1,0 +1,7 @@
+[workspace]
+resolver = "2"
+members = ["crates/aural-app","crates/aural-core","crates/aural-dsp", "crates/aural-ffi", "examples/basic"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"

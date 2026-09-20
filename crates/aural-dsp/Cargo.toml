@@ -1,0 +1,6 @@
+[package]
+name = "aural-dsp"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]

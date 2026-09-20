@@ -1,0 +1,4 @@
+/target
+/crates/aural-mac/build
+/examples/basic/*.wav
+/crates/aural-mac/Aural.xcodeproj
