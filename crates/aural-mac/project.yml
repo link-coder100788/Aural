@@ -1,6 +1,6 @@
 name: Aural
 options:
-  bundleIdPrefix: com.yourname
+  bundleIdPrefix: dev.linkcoder
   deploymentTarget:
     macOS: "14.4"
 settings:
@@ -29,7 +29,7 @@ targets:
         com.apple.security.files.user-selected.read-write: true
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.yourname.aural
+        PRODUCT_BUNDLE_IDENTIFIER: dev.linkcoder.aural
         DEVELOPMENT_TEAM: N4ZN7V3K86
         CODE_SIGN_STYLE: Automatic
         ENABLE_HARDENED_RUNTIME: YES
@@ -37,6 +37,7 @@ targets:
         SWIFT_INCLUDE_PATHS: "$(SRCROOT)/../aural-ffi/include"
         LIBRARY_SEARCH_PATHS: "$(SRCROOT)/build"
         OTHER_LDFLAGS: "-laural_ffi"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
     preBuildScripts:
       - name: Build Rust core
         basedOnDependencyAnalysis: false
