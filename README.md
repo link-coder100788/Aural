@@ -73,9 +73,9 @@ The Xcode project is generated, not checked in. Re-run `xcodegen` after pulling 
 
 Press ⌘R. The first build compiles the Rust engine, so it takes a minute or two.
 
-### Cross-platform GPUI app (experimental)
+### Cross-platform GPUI app
 
-`aural-app` is a smaller UI built with [GPUI](https://github.com/zed-industries/zed). It supports WAV load, EQ and export, but not system audio.
+`aural-app` is a smaller UI built with [GPUI](https://github.com/zed-industries/zed). It supports WAV load, EQ and export, but not system audio. If you want to avoid xcode signing, run it on other platforms, or simply eq files, the use of this is reccomended.
 
 ```bash
 cargo run --release -p aural-app
